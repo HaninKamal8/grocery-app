@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+
+import 'screens/cart/cart.dart';
+import 'screens/explore/categories.dart';
+import 'screens/home/home.dart';
+import 'screens/orders/view.dart';
+import 'screens/profile/view.dart';
+
+class HomeNav extends StatefulWidget {
+  final int initialIndex;
+
+  const HomeNav({
+    super.key,
+    this.initialIndex = 0,
+  });
+
+  @override
+  State<HomeNav> createState() => _HomeNavState();
+}
+
+class _HomeNavState extends State<HomeNav> {
+  late int currentIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    currentIndex = widget.initialIndex;
+  }
+
+
+  final List<Widget> screens =  [
+    HomePageScreen(),
+    CategoriesScreen(),
+    CartScreen(),
+    OrdersScreen(),
+    ProfileScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: screens[currentIndex],
+
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: currentIndex,
+
+        type: BottomNavigationBarType.fixed,
+
+        selectedItemColor: const Color(0xffFF5E00),
+        unselectedItemColor: const Color(0xff7F4E1D),
+
+        onTap: (index) {
+          setState(() {
+            currentIndex = index;
+          });
+        },
+
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home),
+            label: "Shop",
+          ),
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.travel_explore_outlined),
+            activeIcon: Icon(Icons.travel_explore),
+            label: "Explore",
+          ),
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart_outlined),
+            activeIcon: Icon(Icons.shopping_cart),
+            label: "Cart",
+          ),
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.storefront_outlined),
+            activeIcon: Icon(Icons.storefront_rounded),
+            label: "Orders",
+          ),
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
+            label: "Account",
+          ),
+        ],
+      ),
+    );
+  }
+}
