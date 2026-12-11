@@ -18,15 +18,6 @@ class SignUp extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
 
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: const Icon(
-            Icons.arrow_back_ios,
-            color: Color(0xffFF5E00),
-          ),
-        ),
 
         title: const Text(
           "Sign Up",

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:projectt/Features/Home_nav/screens/orders/ordersScreen.dart';
 
 import 'screens/cart/cart.dart';
 import 'screens/explore/categories.dart';
 import 'screens/home/home.dart';
-import 'screens/orders/view.dart';
-import 'screens/profile/view.dart';
+
+import 'screens/profile/profileScreen.dart';
 
 class HomeNav extends StatefulWidget {
   final int initialIndex;
@@ -41,14 +42,15 @@ class _HomeNavState extends State<HomeNav> {
     return Scaffold(
       body: screens[currentIndex],
 
-      bottomNavigationBar: BottomNavigationBar(
+      bottomNavigationBar:
+
+       BottomNavigationBar(
         currentIndex: currentIndex,
 
-        type: BottomNavigationBarType.fixed,
-
-        selectedItemColor: const Color(0xffFF5E00),
-        unselectedItemColor: const Color(0xff7F4E1D),
-
+         backgroundColor: const Color(0xffFFF0E6),
+         type: BottomNavigationBarType.fixed,
+         selectedItemColor: const Color(0xffFF5E00),
+         unselectedItemColor: const Color(0xff7F4E1D),
         onTap: (index) {
           setState(() {
             currentIndex = index;
@@ -59,13 +61,13 @@ class _HomeNavState extends State<HomeNav> {
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
             activeIcon: Icon(Icons.home),
-            label: "Shop",
+            label: "Home",
           ),
 
           BottomNavigationBarItem(
-            icon: Icon(Icons.travel_explore_outlined),
-            activeIcon: Icon(Icons.travel_explore),
-            label: "Explore",
+            icon: Icon(Icons.search),
+            activeIcon: Icon(Icons.search),
+            label: "Search",
           ),
 
           BottomNavigationBarItem(
@@ -83,7 +85,7 @@ class _HomeNavState extends State<HomeNav> {
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
             activeIcon: Icon(Icons.person),
-            label: "Account",
+            label: "Profile",
           ),
         ],
       ),

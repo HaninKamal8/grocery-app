@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:projectt/Features/Home_nav/screens/home/productCard.dart';
 
 import '../../view.dart';
-import '../explore/categories.dart';
 import 'categoryItem.dart';
 
 
@@ -69,6 +68,28 @@ class HomePageScreen extends StatelessWidget {
           ),
 
           children: [
+            //================ Greeting =================
+
+            const Text(
+              "Hello, User 👋",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Color(0xff5D2D10),
+              ),
+            ),
+
+            const SizedBox(height: 6),
+
+            const Text(
+              "What are you looking for today?",
+              style: TextStyle(
+                fontSize: 15,
+                color: Colors.grey,
+              ),
+            ),
+
+            const SizedBox(height: 20),
             ///================ Banner =================
 
             ClipRRect(

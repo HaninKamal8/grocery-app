@@ -14,7 +14,7 @@ class AppFormField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         suffixIcon:
-        showEyeIcon == false?
+        showEyeIcon == true?
         Icon(
           Icons.remove_red_eye_outlined,
           color: Color(0xffFF5E00),

@@ -1,7 +1,9 @@
+
 import 'package:flutter/material.dart';
 
 import 'counter.dart';
 import '../../../../Helpers/AppAssets.dart';
+import '../../../../Helpers/AppButton.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -13,48 +15,47 @@ class CartScreen extends StatefulWidget {
 class _CartScreenState extends State<CartScreen> {
   final List<Map<String, dynamic>> items = [
     {
-      "name": " Apple",
+      "name": "Apple",
       "image": AppAssets.apple,
-      "price": r"$80",
-      "unit": "kg",
+      "price": "80 EGP",
     },
     {
       "name": "Banana",
       "image": AppAssets.banana,
-      "price": r"$90",
-      "unit": "kg",
+      "price": "90 EGP",
     },
     {
-      "name": "Avocado ",
+      "name": "Avocado",
       "image": AppAssets.avocado,
-      "price": r"$60",
-      "unit": "st",
+      "price": "60 EGP",
     },
     {
       "name": "Salmon",
       "image": AppAssets.salmon,
-      "price": r"$50",
-      "unit": "kg",
+      "price": "50 EGP",
+    },
+    {
+      "name": "Orange",
+      "image": AppAssets.orange,
+      "price": "50 EGP",
     },
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-
       body: SafeArea(
         child: Column(
           children: [
             const SizedBox(height: 10),
 
-            ///================== App Bar ==================
+            //================== App Bar ==================
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-
                   const Text(
                     "Cart",
                     style: TextStyle(
@@ -69,11 +70,13 @@ class _CartScreenState extends State<CartScreen> {
 
             const SizedBox(height: 10),
 
-            ///================== Cart Items ==================
+            //================== Cart Items ==================
+
             Expanded(
               child: ListView.separated(
                 itemCount: items.length,
-                separatorBuilder: (_, __) => const Divider(height: 1),
+                separatorBuilder: (_, __) =>
+                const Divider(height: 1),
 
                 itemBuilder: (context, index) {
                   final item = items[index];
@@ -97,17 +100,16 @@ class _CartScreenState extends State<CartScreen> {
                       setState(() {
                         items.removeAt(index);
                       });
-
-
                     },
 
                     child: SizedBox(
                       height: 100,
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 18),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                        ),
                         child: Row(
                           children: [
-
                             Image.asset(
                               item["image"],
                               width: 60,
@@ -116,7 +118,6 @@ class _CartScreenState extends State<CartScreen> {
                             ),
 
                             const SizedBox(width: 15),
-
 
                             Expanded(
                               child: Column(
@@ -141,26 +142,12 @@ class _CartScreenState extends State<CartScreen> {
                               ),
                             ),
 
-
-                            RichText(
-                              text: TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: item["price"],
-                                    style: const TextStyle(
-                                      color: Color(0xff7F4E1D),
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: " ${item["unit"]}",
-                                    style: const TextStyle(
-                                      color: Colors.grey,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ],
+                            Text(
+                              item["price"],
+                              style: const TextStyle(
+                                color: Color(0xff7F4E1D),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
                               ),
                             ),
                           ],
@@ -172,32 +159,142 @@ class _CartScreenState extends State<CartScreen> {
               ),
             ),
 
-            ///================== Checkout Button ==================
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: SizedBox(
-                width: double.infinity,
-                height: 55,
-                child: ElevatedButton(
-                  onPressed: () {},
+            //================== Cart Summary ==================
 
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xffFF5E00),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 15, 16, 20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.06),
+                    blurRadius: 10,
+                    offset: const Offset(0, -3),
+                  ),
+                ],
+              ),
+
+              child: Column(
+                children: [
+                  // Promo Code
+
+                  TextField(
+                    decoration: InputDecoration(
+                      hintText: "Apply Promo Code",
+                      hintStyle: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 14,
+                      ),
+
+                      prefixIcon: const Icon(
+                        Icons.confirmation_number_outlined,
+                        color: Colors.grey,
+                        size: 20,
+                      ),
+
+                      contentPadding: const EdgeInsets.symmetric(
+                        vertical: 12,
+                      ),
+
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade300,
+                        ),
+                      ),
+
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade300,
+                        ),
+                      ),
                     ),
                   ),
 
-                  child: const Text(
-                    "CheckOut",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
+                  const SizedBox(height: 18),
+
+                  // Subtotal
+
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Subtotal",
+                        style: TextStyle(fontSize: 14),
+                      ),
+
+                      Text(
+                        "27.37 EGP",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
+
+                  const SizedBox(height: 10),
+
+                  // Delivery
+
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Delivery",
+                        style: TextStyle(fontSize: 14),
+                      ),
+
+                      Text(
+                        "Free",
+                        style: TextStyle(
+                          color: Colors.green,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10),
+                    child: Divider(),
+                  ),
+
+                  // Total
+
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Total",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      Text(
+                        "27.37 EGP",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xff222222),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  // Checkout Button
+
+                  AppButton(
+                    text: "Proceed to Checkout (27.37 EGP)",
+                    onPressed: () {},
+                  ),
+                ],
               ),
             ),
           ],

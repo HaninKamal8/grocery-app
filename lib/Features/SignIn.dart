@@ -6,7 +6,6 @@ import '../Helpers/AppColors.dart';
 import '../Helpers/AppFormField.dart';
 import '../Helpers/TextStyle.dart';
 
-import 'Home_nav/screens/home/home.dart';
 import 'SignUp.dart';
 
 class SignIn extends StatelessWidget {
@@ -21,16 +20,6 @@ class SignIn extends StatelessWidget {
         backgroundColor: AppColors.whiteColor,
         elevation: 0,
         centerTitle: true,
-
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: const Icon(
-            Icons.arrow_back_ios,
-            color: AppColors.primaryColor,
-          ),
-        ),
 
         title: Text(
           "Sign In",

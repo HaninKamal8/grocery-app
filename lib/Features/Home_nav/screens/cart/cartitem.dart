@@ -69,27 +69,6 @@ class CartItemWidget extends StatelessWidget {
               ),
             ),
 
-            RichText(
-              text: TextSpan(
-                children: [
-                  TextSpan(
-                    text: price,
-                    style: const TextStyle(
-                      color: Color(0xff7F4E1D),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  ),
-                  TextSpan(
-                    text: " $unit",
-                    style: const TextStyle(
-                      color: Colors.grey,
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ],
         ),
       ),
