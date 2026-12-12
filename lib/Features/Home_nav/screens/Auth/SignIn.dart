@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:projectt/Features/Home_nav/view.dart';
 
-import '../Helpers/AppButton.dart';
-import '../Helpers/AppColors.dart';
-import '../Helpers/AppFormField.dart';
-import '../Helpers/TextStyle.dart';
+import '../../../../Helpers/AppButton.dart';
+import '../../../../Helpers/AppColors.dart';
+import '../../../../Helpers/AppFormField.dart';
+import '../../../../Helpers/TextStyle.dart';
 
+import 'ForgotPassword.dart';
 import 'SignUp.dart';
+
 
 class SignIn extends StatelessWidget {
   const SignIn({super.key});
@@ -22,7 +24,7 @@ class SignIn extends StatelessWidget {
         centerTitle: true,
 
         title: Text(
-          "Sign In",
+          "Log In",
           style: AppTextStyle.primary24,
         ),
       ),
@@ -66,11 +68,19 @@ class SignIn extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () {},
-
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ForgotPasswordScreen(),
+                      ),
+                    );
+                  },
                   child: Text(
-                    "Forgot Password",
-                    style: AppTextStyle.orange15,
+                    'Forgot Password',
+                    style: TextStyle(
+                      color: AppColors.primaryColor,
+                    ),
                   ),
                 ),
               ),
@@ -80,7 +90,7 @@ class SignIn extends StatelessWidget {
               SizedBox(
                 height: 55,
                 child: AppButton(
-                  text: "Sign In",
+                  text: "Log In",
                   onPressed: () {
                     Navigator.of(context).pushReplacement(
                       MaterialPageRoute(

@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 
 String orderValue(dynamic data) => data?.toString() ?? '';
 
@@ -69,7 +70,7 @@ class OrderProductRow extends StatelessWidget {
                 Text(
                   'Qty: ${orderValue(product['quantity'])}',
                   style: TextStyle(
-                    color: Colors.grey.shade600,
+                    color: AppColors.darkBrownColor,
                     fontSize: 12,
                   ),
                 ),
@@ -102,7 +103,7 @@ void showOrderDetails(
 
   showModalBottomSheet(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: AppColors.whiteColor,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(
@@ -121,7 +122,7 @@ void showOrderDetails(
                 width: 45,
                 height: 5,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: AppColors.lightBorderColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -153,7 +154,7 @@ void showOrderDetails(
             Text(
               orderValue(order['date']),
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: AppColors.darkBrownColor,
               ),
             ),
 

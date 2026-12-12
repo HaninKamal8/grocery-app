@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../Helpers/AppButton.dart';
-import '../Helpers/AppFormField.dart';
-import 'Home_nav/screens/home/home.dart';
-import 'Home_nav/view.dart';
+import '../../../../Helpers/AppButton.dart';
+import '../../../../Helpers/AppFormField.dart';
+import '../home/home.dart';
+import '../../view.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 
 class SignUp extends StatelessWidget {
   const SignUp({super.key});
@@ -11,10 +12,10 @@ class SignUp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.whiteColor,
 
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.whiteColor,
         elevation: 0,
         centerTitle: true,
 
@@ -22,7 +23,7 @@ class SignUp extends StatelessWidget {
         title: const Text(
           "Sign Up",
           style: TextStyle(
-            color: Color(0xffFF5E00),
+            color: AppColors.primaryColor,
             fontSize: 24,
             fontWeight: FontWeight.w500,
           ),
@@ -49,7 +50,7 @@ class SignUp extends StatelessWidget {
                 "Please enter your information to\ncreate an account.",
                 style: TextStyle(
                   fontSize: 22,
-                  color: Color(0xff5D2D10),
+                  color: AppColors.brownColor,
                   fontWeight: FontWeight.w500,
                 ),
               ),

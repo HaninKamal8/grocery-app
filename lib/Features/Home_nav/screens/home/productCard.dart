@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 class ProductCard extends StatelessWidget {
   final String name;
   final String imagePath;
@@ -18,11 +19,11 @@ class ProductCard extends StatelessWidget {
       margin: const EdgeInsets.only(right: 16, bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(
-            color: Colors.black12,
+            color: AppColors.shadowColor,
             blurRadius: 8,
             offset: Offset(0, 4),
           ),
@@ -40,7 +41,7 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: Color(0xff5D2D10),
+              color: AppColors.brownColor,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -48,7 +49,7 @@ class ProductCard extends StatelessWidget {
           const SizedBox(height: 5),
           const Text(
             "1kg, price",
-            style: TextStyle(color: Colors.grey),
+            style: TextStyle(color: AppColors.hintColor),
           ),
           const SizedBox(height: 12),
           Row(
@@ -57,15 +58,23 @@ class ProductCard extends StatelessWidget {
               Text(
                 price,
                 style: const TextStyle(
-                  color: Color(0xffFF5E00),
+                  color: AppColors.primaryColor,
                   fontWeight: FontWeight.bold,
                   fontSize: 22,
                 ),
               ),
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 18,
-                backgroundColor: Color(0xff3AA14C),
-                child: Icon(Icons.add, color: Colors.white),
+                backgroundColor: AppColors.successColor,
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  icon: const Icon(
+                    Icons.add,
+                    color: AppColors.whiteColor,
+                  ),
+                  onPressed: () {
+                  },
+                ),
               ),
             ],
           ),

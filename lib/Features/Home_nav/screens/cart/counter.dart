@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 
 class Counter extends StatefulWidget {
   const Counter({super.key});
@@ -17,7 +18,7 @@ class _CounterState extends State<Counter> {
       width: 90,
       padding: const EdgeInsets.symmetric(horizontal: 4),
       decoration: BoxDecoration(
-        color: Colors.grey.shade200,
+        color: AppColors.softGreyColor,
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
@@ -42,7 +43,7 @@ class _CounterState extends State<Counter> {
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xff7F4E1D),
+              color: AppColors.darkBrownColor,
             ),
           ),
 
@@ -74,11 +75,11 @@ class IconForCounter extends StatelessWidget {
   Widget build(BuildContext context) {
     return CircleAvatar(
       radius: 11,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.whiteColor,
       child: Icon(
         icon,
         size: 16,
-        color: const Color(0xff7F4E1D),
+        color: AppColors.darkBrownColor,
       ),
     );
   }

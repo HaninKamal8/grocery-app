@@ -1,4 +1,8 @@
+
 import 'package:flutter/material.dart';
+import 'package:projectt/Helpers/AppColors.dart';
+import '../home/categoryItem.dart';
+
 
 class Category {
   final String title;
@@ -19,47 +23,47 @@ class CategoriesScreen extends StatelessWidget {
     Category(
       title: "Fruits",
       image: "assets/images/enab.png",
-      backgroundColor: const Color(0xffE9D4FF),
+      backgroundColor: AppColors.lavenderColor,
     ),
     Category(
       title: "Vegetables",
       image: "assets/images/orange.png",
-      backgroundColor: const Color(0xffFFDCC1),
+      backgroundColor: AppColors.peachColor,
     ),
     Category(
       title: "Meat",
       image: "assets/images/meat.png",
-      backgroundColor: const Color(0xffFFD4D7),
+      backgroundColor: AppColors.pinkColor,
     ),
     Category(
       title: "Fish",
       image: "assets/images/fish.png",
-      backgroundColor: const Color(0xffFFCBCB),
+      backgroundColor: AppColors.lightPinkColor,
     ),
     Category(
       title: "Sea food",
       image: "assets/images/seafood.png",
-      backgroundColor: const Color(0xffFFE08D),
+      backgroundColor: AppColors.yellowColor,
     ),
     Category(
       title: "Juice",
       image: "assets/images/juice.png",
-      backgroundColor: const Color(0xffDDF3C9),
+      backgroundColor: AppColors.lightGreenColor,
     ),
     Category(
       title: "Egg & Milk",
       image: "assets/images/milk.png",
-      backgroundColor: const Color(0xffD7F0FF),
+      backgroundColor: AppColors.lightBlueColor,
     ),
     Category(
       title: "Ice cream",
       image: "assets/images/icecream.png",
-      backgroundColor: const Color(0xffF9D5F6),
+      backgroundColor: AppColors.lightPurpleColor,
     ),
     Category(
       title: "Cake",
       image: "assets/images/cake.png",
-      backgroundColor: const Color(0xffFFD39C),
+      backgroundColor: AppColors.lightOrangeColor,
     ),
   ];
 
@@ -78,7 +82,7 @@ class CategoriesScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: Colors.deepOrange,
+                  color: AppColors.primaryColor,
                 ),
               ),
 
@@ -92,7 +96,7 @@ class CategoriesScreen extends StatelessWidget {
                     size: 30,
                   ),
                   filled: true,
-                  fillColor: const Color(0xffF5F5F5),
+                  fillColor: AppColors.softGreyColor,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
@@ -113,38 +117,14 @@ class CategoriesScreen extends StatelessWidget {
                     mainAxisSpacing: 10,
                     childAspectRatio: 0.72,
                   ),
+
                   itemBuilder: (context, index) {
                     final category = categories[index];
 
-                    return Column(
-                      children: [
-                        Container(
-                          width: 90,
-                          height: 90,
-                          decoration: BoxDecoration(
-                            color: category.backgroundColor,
-                            shape: BoxShape.circle,
-                          ),
-                          alignment: Alignment.center,
-                          child: SizedBox(
-                            width: 60,
-                            height: 60,
-                            child: FittedBox(
-                              fit: BoxFit.contain,
-                              child: Image.asset(category.image),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          category.title,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            color: Color(0xff6B3B14),
-                          ),
-                        ),
-                      ],
+                    return CategoryItem(
+                      title: category.title,
+                      imagePath: category.image,
+                      bgColor: category.backgroundColor,
                     );
                   },
                 ),

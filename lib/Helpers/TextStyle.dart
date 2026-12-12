@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'AppColors.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 
 class AppTextStyle {
   AppTextStyle._();
@@ -19,7 +20,7 @@ class AppTextStyle {
 
   static const black16 = TextStyle(
     fontSize: 16,
-    color: Colors.black,
+    color: AppColors.blackColor,
   );
 
   static const orange15 = TextStyle(
@@ -36,6 +37,6 @@ class AppTextStyle {
   static const white20button = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w600,
-    color: Colors.white,
+    color: AppColors.whiteColor,
   );
 }

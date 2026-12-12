@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'counter.dart';
 import '../../../../Helpers/AppAssets.dart';
 import '../../../../Helpers/AppButton.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -61,7 +62,7 @@ class _CartScreenState extends State<CartScreen> {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xffFF5E00),
+                      color: AppColors.primaryColor,
                     ),
                   ),
                 ],
@@ -87,11 +88,11 @@ class _CartScreenState extends State<CartScreen> {
 
                     background: Container(
                       alignment: Alignment.centerRight,
-                      color: const Color(0xffB52A30),
+                      color: AppColors.errorColor,
                       padding: const EdgeInsets.only(right: 25),
                       child: const Icon(
                         Icons.delete,
-                        color: Colors.white,
+                        color: AppColors.whiteColor,
                         size: 30,
                       ),
                     ),
@@ -131,7 +132,7 @@ class _CartScreenState extends State<CartScreen> {
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xff7F4E1D),
+                                      color: AppColors.darkBrownColor,
                                     ),
                                   ),
 
@@ -145,7 +146,7 @@ class _CartScreenState extends State<CartScreen> {
                             Text(
                               item["price"],
                               style: const TextStyle(
-                                color: Color(0xff7F4E1D),
+                                color: AppColors.darkBrownColor,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
                               ),
@@ -164,10 +165,10 @@ class _CartScreenState extends State<CartScreen> {
             Container(
               padding: const EdgeInsets.fromLTRB(16, 15, 16, 20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.whiteColor,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
+                    color: AppColors.shadowColor,
                     blurRadius: 10,
                     offset: const Offset(0, -3),
                   ),
@@ -182,13 +183,13 @@ class _CartScreenState extends State<CartScreen> {
                     decoration: InputDecoration(
                       hintText: "Apply Promo Code",
                       hintStyle: const TextStyle(
-                        color: Colors.grey,
+                        color: AppColors.hintColor,
                         fontSize: 14,
                       ),
 
                       prefixIcon: const Icon(
                         Icons.confirmation_number_outlined,
-                        color: Colors.grey,
+                        color: AppColors.hintColor,
                         size: 20,
                       ),
 
@@ -199,14 +200,14 @@ class _CartScreenState extends State<CartScreen> {
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide(
-                          color: Colors.grey.shade300,
+                          color: AppColors.lightBorderColor,
                         ),
                       ),
 
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide(
-                          color: Colors.grey.shade300,
+                          color: AppColors.lightBorderColor,
                         ),
                       ),
                     ),
@@ -249,7 +250,7 @@ class _CartScreenState extends State<CartScreen> {
                       Text(
                         "Free",
                         style: TextStyle(
-                          color: Colors.green,
+                          color: AppColors.deliveredColor,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
@@ -280,7 +281,7 @@ class _CartScreenState extends State<CartScreen> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xff222222),
+                          color: AppColors.blackColor,
                         ),
                       ),
                     ],

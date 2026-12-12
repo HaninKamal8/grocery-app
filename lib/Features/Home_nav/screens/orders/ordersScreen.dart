@@ -6,6 +6,7 @@ import 'package:projectt/Helpers/AppOutlinedButton.dart';
 
 import 'ordersData.dart';
 import 'ordersWidgets.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 
 
 
@@ -18,8 +19,8 @@ class OrdersScreen extends StatefulWidget {
 }
 
 class _OrdersScreenState extends State<OrdersScreen> {
-  final Color orange = const Color(0xFFFF5E00);
-  final Color brown = const Color(0xFF7F4E1D);
+  final Color orange = AppColors.primaryColor;
+  final Color brown = AppColors.darkBrownColor;
 
   String selectedFilter = 'All';
 
@@ -41,18 +42,18 @@ class _OrdersScreenState extends State<OrdersScreen> {
   }
 
   Color statusColor(String status) {
-    if (status == 'Delivered') return Colors.green;
-    if (status == 'Cancelled') return Colors.red;
+    if (status == 'Delivered') return AppColors.deliveredColor;
+    if (status == 'Cancelled') return AppColors.deleteColor;
     return orange;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.whiteColor,
 
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.whiteColor,
         elevation: 0,
         centerTitle: true,
         title: Text(
@@ -143,18 +144,18 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     ),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: isSelected ? orange : Colors.white,
+                      color: isSelected ? orange : AppColors.whiteColor,
                       borderRadius: BorderRadius.circular(25),
                       border: Border.all(
                         color: isSelected
                             ? orange
-                            : Colors.grey.shade300,
+                            : AppColors.lightBorderColor,
                       ),
                     ),
                     child: Text(
                       filter,
                       style: TextStyle(
-                        color: isSelected ? Colors.white : brown,
+                        color: isSelected ? AppColors.whiteColor : brown,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -175,7 +176,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   Icon(
                     Icons.receipt_long_outlined,
                     size: 65,
-                    color: Colors.grey.shade400,
+                    color: AppColors.mediumGreyColor,
                   ),
 
                   const SizedBox(height: 12),
@@ -210,14 +211,14 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   margin: const EdgeInsets.only(bottom: 18),
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.whiteColor,
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(
-                      color: Colors.grey.shade200,
+                      color: AppColors.softGreyColor,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.04),
+                        color: AppColors.shadowColor,
                         blurRadius: 10,
                         offset: const Offset(0, 3),
                       ),
@@ -266,7 +267,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                       Text(
                         orderValue(order['date']),
                         style: TextStyle(
-                          color: Colors.grey.shade600,
+                          color: AppColors.darkBrownColor,
                           fontSize: 13,
                         ),
                       ),

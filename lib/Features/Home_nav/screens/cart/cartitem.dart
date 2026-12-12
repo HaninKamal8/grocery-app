@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'counter.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 
 class CartItemWidget extends StatelessWidget {
   const CartItemWidget({
@@ -25,10 +26,10 @@ class CartItemWidget extends StatelessWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
-        color: Colors.red,
+        color: AppColors.deleteColor,
         child: const Icon(
           Icons.delete,
-          color: Colors.white,
+          color: AppColors.whiteColor,
         ),
       ),
 
@@ -58,7 +59,7 @@ class CartItemWidget extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xff7F4E1D),
+                      color: AppColors.darkBrownColor,
                     ),
                   ),
 

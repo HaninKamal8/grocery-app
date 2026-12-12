@@ -3,6 +3,7 @@ import 'package:projectt/Features/Home_nav/screens/home/productCard.dart';
 
 import '../../view.dart';
 import 'categoryItem.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 
 
 
@@ -15,22 +16,22 @@ class HomePageScreen extends StatelessWidget {
       {
         "title": "Fruits",
         "image": "assets/images/enab.png",
-        "color": const Color(0xffEDD0FF),
+        "color": AppColors.palePurpleColor,
       },
       {
         "title": "Vegetables",
         "image": "assets/images/orange.png",
-        "color": const Color(0xffFFD9BA),
+        "color": AppColors.palePeachColor,
       },
       {
         "title": "Meat",
         "image": "assets/images/meat.png",
-        "color": const Color(0xffFACCCC),
+        "color": AppColors.palePinkColor,
       },
       {
         "title": "Fish",
         "image": "assets/images/fish.png",
-        "color": const Color(0xffFBC1BD),
+        "color": AppColors.paleRoseColor,
       },
     ];
 
@@ -58,7 +59,7 @@ class HomePageScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xffF7F7F7),
+      backgroundColor: AppColors.pageBackgroundColor,
 
       body: SafeArea(
         child: ListView(
@@ -75,7 +76,7 @@ class HomePageScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Color(0xff5D2D10),
+                color: AppColors.brownColor,
               ),
             ),
 
@@ -85,7 +86,7 @@ class HomePageScreen extends StatelessWidget {
               "What are you looking for today?",
               style: TextStyle(
                 fontSize: 15,
-                color: Colors.grey,
+                color: AppColors.hintColor,
               ),
             ),
 
@@ -177,7 +178,7 @@ class _SectionHeader extends StatelessWidget {
           style: const TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
-            color: Color(0xff5D2D10),
+            color: AppColors.brownColor,
           ),
         ),
         GestureDetector(
@@ -192,7 +193,7 @@ class _SectionHeader extends StatelessWidget {
           child: const Text(
             "See All",
             style: TextStyle(
-              color: Color(0xffFF5E00),
+              color: AppColors.primaryColor,
               fontSize: 16,
               fontWeight: FontWeight.w500,
             ),

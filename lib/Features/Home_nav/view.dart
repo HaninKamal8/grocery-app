@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import  'package:flutter/material.dart';
 import 'package:projectt/Features/Home_nav/screens/orders/ordersScreen.dart';
 
 import 'screens/cart/cart.dart';
@@ -6,6 +6,7 @@ import 'screens/explore/categories.dart';
 import 'screens/home/home.dart';
 
 import 'screens/profile/profileScreen.dart';
+import 'package:projectt/Helpers/AppColors.dart';
 
 class HomeNav extends StatefulWidget {
   final int initialIndex;
@@ -47,10 +48,10 @@ class _HomeNavState extends State<HomeNav> {
        BottomNavigationBar(
         currentIndex: currentIndex,
 
-         backgroundColor: const Color(0xffFFF0E6),
+         backgroundColor: AppColors.navBackgroundColor,
          type: BottomNavigationBarType.fixed,
-         selectedItemColor: const Color(0xffFF5E00),
-         unselectedItemColor: const Color(0xff7F4E1D),
+         selectedItemColor: AppColors.primaryColor,
+         unselectedItemColor: AppColors.darkBrownColor,
         onTap: (index) {
           setState(() {
             currentIndex = index;
