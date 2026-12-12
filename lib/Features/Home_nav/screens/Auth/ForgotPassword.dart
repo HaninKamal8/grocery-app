@@ -1,8 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:projectt/Helpers/AppColors.dart';
-import 'package:projectt/Helpers/AppButton.dart';
 import 'package:projectt/Helpers/AppFormField.dart';
+import 'package:projectt/Helpers/AppButton.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
   const ForgotPasswordScreen({super.key});
@@ -35,18 +35,18 @@ class ForgotPasswordScreen extends StatelessWidget {
 
               const SizedBox(height: 35),
 
-              // Lock Illustration
+              // Illustration
               Center(
                 child: Container(
-                  height: 160,
-                  width: 190,
+                  height: 180,
+                  width: 200,
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFF8F1),
                     borderRadius: BorderRadius.circular(45),
                   ),
                   child: Icon(
                     Icons.lock_reset_rounded,
-                    size: 105,
+                    size: 110,
                     color: AppColors.primaryColor,
                   ),
                 ),
@@ -79,7 +79,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               AppButton(
                 text: 'Send Code',
                 onPressed: () {
-                  // Add your reset password action here
+                  // Reset password action
                 },
               ),
 
